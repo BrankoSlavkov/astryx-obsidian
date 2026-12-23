@@ -1,0 +1,14 @@
+{
+	"name": "astryx-obsidian",
+	"version": "0.1.0",
+	"private": true,
+	"license": "MIT",
+	"scripts": {
+		"version": "node version-bump.mjs && git add manifest.json versions.json",
+		"lint": "stylelint \"**/*.css\""
+	},
+	"devDependencies": {
+		"stylelint": "^17.0.0",
+		"stylelint-config-obsidianmd": "^0.1.0"
+	}
+}
