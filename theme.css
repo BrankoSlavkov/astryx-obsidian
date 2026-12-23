@@ -67,6 +67,7 @@
   --caret-color: #4ad0f5; /* players[0].cursor */
   --bold-color: #ffb86c; /* emphasis.strong */
   --italic-color: #f1fa8c; /* emphasis */
+  --highlight-background: #b877db55; /* syntax.keyword, at 33% so text and links stay readable */
 
   /* syntax.title */
   --h1-color: #b877db;
@@ -178,4 +179,11 @@
 /* editor.active_line.background, in source mode only so prose stays calm */
 .theme-dark .markdown-source-view.mod-cm6:not(.is-live-preview) .cm-line.cm-active {
   background-color: #1073cf2f;
+}
+
+/* Strikethrough line in the accent colour; the text keeps its own colour */
+.theme-dark .markdown-rendered del,
+.theme-dark .markdown-rendered s,
+.theme-dark .cm-s-obsidian .cm-strikethrough {
+  text-decoration-color: var(--color-accent);
 }
