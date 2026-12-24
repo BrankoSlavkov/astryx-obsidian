@@ -4,7 +4,7 @@
  * you are not interested in automating the process, you can safely ignore
  * this script.
  *
- * Usage: `$ npm run version`
+ * It runs as part of `bun run release`.
  *
  * This script will automatically add a new entry to the versions.json file for
  * the current version of your theme.
