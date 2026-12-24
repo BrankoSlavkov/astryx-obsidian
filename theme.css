@@ -122,6 +122,11 @@
   --code-tag: #e95378; /* tag */
   --code-value: #f09483; /* number */
 
+  /* Inline code: like the code block, with a fainter edge so it sits back in text */
+  --code-inline-border-width: 1px;
+  --code-inline-border-color: #7b699b55; /* border.variant */
+  --code-inline-padding-x: 0.4em;
+
   /* ---------- Panels ---------- */
 
   --nav-item-background-selected: #b877db30; /* ghost_element.selected */
@@ -147,12 +152,6 @@
  * separately, so the rules below target tokens directly.
  * `.token` is reading view, `.cm-*` is the editor.
  */
-
-/* syntax.text.literal */
-.theme-dark .markdown-rendered :not(pre) > code,
-.theme-dark .cm-s-obsidian span.cm-inline-code:not(.cm-hmd-indented-code) {
-  color: #25b0bc;
-}
 
 /* syntax.comment */
 .theme-dark .token.comment,
