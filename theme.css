@@ -68,6 +68,7 @@
   --bold-color: #ffb86c; /* emphasis.strong */
   --italic-color: #f1fa8c; /* emphasis */
   --highlight-background: #b877db55; /* syntax.keyword, at 33% so text and links stay readable */
+  --strikethrough-decoration: line-through var(--color-accent);
 
   /* syntax.title */
   --h1-color: #b877db;
@@ -185,5 +186,5 @@
 .theme-dark .markdown-rendered del,
 .theme-dark .markdown-rendered s,
 .theme-dark .cm-s-obsidian .cm-strikethrough {
-  text-decoration-color: var(--color-accent);
+  text-decoration: var(--strikethrough-decoration);
 }
