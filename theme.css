@@ -70,6 +70,11 @@
   --highlight-background: #b877db55; /* syntax.keyword, at 33% so text and links stay readable */
   --strikethrough-decoration: line-through var(--color-accent);
 
+  /* Mermaid diagrams */
+  --mermaid-surface: #1f202b;
+  --mermaid-surface-alt: #1b1c25;
+  --mermaid-border-color: #b877db;
+
   /* Callouts: one colour per GitHub alert type */
   --callout-tip: var(--color-green);
   --callout-important: var(--color-purple);
@@ -98,6 +103,10 @@
 
   /* ---------- Code ---------- */
 
+  /* Edges are at least 3:1 against the page, so the box is easy to spot */
+  --code-background: #1f202b;
+  --code-border-width: 1px;
+  --code-border-color: #7b699b; /* border.variant */
   --code-normal: #d5d8da; /* primary */
   --code-comment: #ffd43b; /* comment */
   --code-function: #25b0bc; /* function */
