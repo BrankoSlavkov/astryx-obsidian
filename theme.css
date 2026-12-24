@@ -207,6 +207,44 @@
   text-decoration: var(--strikethrough-decoration);
 }
 
+/* Folder colours by depth: purple, blue, cyan, then again for deeper folders */
+.theme-dark .nav-files-container .nav-folder {
+  --astryx-folder-color: var(--color-purple);
+  --nav-collapse-icon-color: var(--astryx-folder-color);
+  --nav-indentation-guide-color: color-mix(in srgb, var(--astryx-folder-color) 50%, transparent);
+}
+
+.theme-dark .nav-files-container .nav-folder .nav-folder {
+  --astryx-folder-color: var(--color-blue);
+}
+
+.theme-dark .nav-files-container .nav-folder .nav-folder .nav-folder {
+  --astryx-folder-color: var(--color-cyan);
+}
+
+.theme-dark .nav-files-container .nav-folder .nav-folder .nav-folder .nav-folder {
+  --astryx-folder-color: var(--color-purple);
+}
+
+.theme-dark .nav-files-container .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder {
+  --astryx-folder-color: var(--color-blue);
+}
+
+.theme-dark .nav-files-container .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder {
+  --astryx-folder-color: var(--color-cyan);
+}
+
+/* Only the resting colour, so hover and drag keep Obsidian's own */
+.theme-dark .nav-files-container .nav-folder-title {
+  --nav-item-color: var(--astryx-folder-color);
+}
+
+/* Accent bar on the open file. A shadow, so the row keeps its size;
+   renaming and the context menu keep Obsidian's own outline. */
+.theme-dark .nav-file-title.is-active:not(.is-being-renamed, .has-active-menu) {
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+
 /* Callout icons, and Caution split from Warning (Obsidian treats them as one) */
 .theme-dark .callout[data-callout="tip"],
 .theme-dark .callout[data-callout="hint"] {
