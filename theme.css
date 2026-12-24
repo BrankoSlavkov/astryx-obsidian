@@ -246,11 +246,25 @@
   box-shadow: inset 2px 0 0 var(--color-accent);
 }
 
-/* Diagram zoom buttons in a row, not a stack: a stack is taller than a short
-   diagram and makes it scroll. Obsidian sets the direction inline, so turn the
-   writing mode instead. */
+/* Diagram zoom buttons on their own row under the diagram, so they never cover
+   it or make a short one scroll. Obsidian sets their direction inline, so the
+   writing mode turns the stack into a row. */
+.theme-dark .mermaid:has(> .pele-zoom:not([hidden])) {
+  padding-bottom: 42px; /* 30px buttons, 8px above, 4px below */
+}
+
 .theme-dark .mermaid > .pele-zoom {
+  --pele-zoom-top: auto;
+  --pele-zoom-right: 4px;
+  --pele-zoom-bottom: 4px;
+  --pele-border: transparent; /* each button has its own border instead */
+
   writing-mode: vertical-lr;
+}
+
+/* A shadow, because Obsidian sets `border: 0` inline */
+.theme-dark .mermaid > .pele-zoom > button:not(:focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--mermaid-border-color);
 }
 
 /* Callout icons, and Caution split from Warning (Obsidian treats them as one) */
