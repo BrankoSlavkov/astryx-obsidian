@@ -246,6 +246,13 @@
   box-shadow: inset 2px 0 0 var(--color-accent);
 }
 
+/* Diagram zoom buttons in a row, not a stack: a stack is taller than a short
+   diagram and makes it scroll. Obsidian sets the direction inline, so turn the
+   writing mode instead. */
+.theme-dark .mermaid > .pele-zoom {
+  writing-mode: vertical-lr;
+}
+
 /* Callout icons, and Caution split from Warning (Obsidian treats them as one) */
 .theme-dark .callout[data-callout="tip"],
 .theme-dark .callout[data-callout="hint"] {
