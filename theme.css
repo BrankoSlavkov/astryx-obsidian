@@ -207,31 +207,31 @@
   text-decoration: var(--strikethrough-decoration);
 }
 
-/* Folder colours by depth: purple, blue, cyan, then again for deeper folders */
+/* Folder colours by depth: blue, orange, green, then again for deeper folders */
 .theme-dark .nav-files-container .nav-folder {
-  --astryx-folder-color: var(--color-purple);
+  --astryx-folder-color: var(--color-blue);
   --nav-collapse-icon-color: var(--astryx-folder-color);
   --nav-indentation-guide-color: color-mix(in srgb, var(--astryx-folder-color) 50%, transparent);
 }
 
 .theme-dark .nav-files-container .nav-folder .nav-folder {
-  --astryx-folder-color: var(--color-blue);
+  --astryx-folder-color: var(--color-orange);
 }
 
 .theme-dark .nav-files-container .nav-folder .nav-folder .nav-folder {
-  --astryx-folder-color: var(--color-cyan);
+  --astryx-folder-color: var(--color-green);
 }
 
 .theme-dark .nav-files-container .nav-folder .nav-folder .nav-folder .nav-folder {
-  --astryx-folder-color: var(--color-purple);
-}
-
-.theme-dark .nav-files-container .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder {
   --astryx-folder-color: var(--color-blue);
 }
 
+.theme-dark .nav-files-container .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder {
+  --astryx-folder-color: var(--color-orange);
+}
+
 .theme-dark .nav-files-container .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder {
-  --astryx-folder-color: var(--color-cyan);
+  --astryx-folder-color: var(--color-green);
 }
 
 /* Only the resting colour, so hover and drag keep Obsidian's own */
