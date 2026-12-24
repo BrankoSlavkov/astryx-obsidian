@@ -64,6 +64,7 @@
   /* Black text on light accents, white on dark ones, so custom accents stay readable */
   --text-on-accent: oklch(from var(--color-accent) clamp(0, (0.6 - l) * 1000, 1) 0 0deg);
   --text-selection: #3399ff48; /* players[0].selection */
+  --cursor: pointer; /* anything clickable: buttons, tabs, menu items, file rows */
   --caret-color: #4ad0f5; /* players[0].cursor */
   --bold-color: #ffb86c; /* emphasis.strong */
   --italic-color: #f1fa8c; /* emphasis */
@@ -245,6 +246,20 @@
    renaming and the context menu keep Obsidian's own outline. */
 .theme-dark .nav-file-title.is-active:not(.is-being-renamed, .has-active-menu) {
   box-shadow: inset 2px 0 0 var(--color-accent);
+}
+
+/* Clickable controls that don't use Obsidian's cursor variable */
+.theme-dark .workspace-tab-header,
+.theme-dark .dropdown:not(:disabled, .mod-disabled),
+.theme-dark .combobox-button:not(:disabled, .mod-disabled),
+.theme-dark input[type="checkbox"] {
+  cursor: var(--cursor);
+}
+
+/* The empty space in embedded bases isn't clickable */
+.theme-dark .block-language-base,
+.theme-dark .bases-embed {
+  cursor: default;
 }
 
 /* Diagram zoom buttons on their own row under the diagram, so they never cover
