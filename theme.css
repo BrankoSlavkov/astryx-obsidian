@@ -69,6 +69,7 @@
   --italic-color: #f1fa8c; /* emphasis */
   --highlight-background: #b877db55; /* syntax.keyword, at 33% so text and links stay readable */
   --strikethrough-decoration: line-through var(--color-accent);
+  --checklist-done-decoration: var(--strikethrough-decoration); /* completed tasks match */
 
   /* Mermaid diagrams */
   --mermaid-surface: #1f202b;
