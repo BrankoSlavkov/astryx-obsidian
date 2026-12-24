@@ -75,6 +75,7 @@
   --mermaid-surface: #1f202b;
   --mermaid-surface-alt: #1b1c25;
   --mermaid-border-color: #b877db;
+  --mermaid-radius: var(--radius-m);
 
   /* Callouts: one colour per GitHub alert type */
   --callout-tip: var(--color-green);
@@ -250,21 +251,103 @@
    it or make a short one scroll. Obsidian sets their direction inline, so the
    writing mode turns the stack into a row. */
 .theme-dark .mermaid:has(> .pele-zoom:not([hidden])) {
-  padding-bottom: 42px; /* 30px buttons, 8px above, 4px below */
+  padding-bottom: 39px; /* 30px buttons, 8px above, 1px below */
 }
 
 .theme-dark .mermaid > .pele-zoom {
   --pele-zoom-top: auto;
-  --pele-zoom-right: 4px;
-  --pele-zoom-bottom: 4px;
+  --pele-zoom-right: 1px; /* plus 3px of invisible border and padding: a 4px gap */
+  --pele-zoom-bottom: 1px;
   --pele-border: transparent; /* each button has its own border instead */
+  --pele-radius: calc(var(--radius-m) + 1px); /* buttons get 1px less, so they match the sidebar rows */
 
   writing-mode: vertical-lr;
 }
 
-/* A shadow, because Obsidian sets `border: 0` inline */
+/* Border and fill like the diagram boxes. Shadows, because Obsidian sets
+   `border: 0` and a transparent background inline. */
 .theme-dark .mermaid > .pele-zoom > button:not(:focus-visible) {
-  box-shadow: inset 0 0 0 1px var(--mermaid-border-color);
+  box-shadow:
+    inset 0 0 0 1px var(--mermaid-border-color),
+    inset 0 0 0 12px var(--mermaid-surface);
+}
+
+/*
+ * Nested corners: outer radius = inner radius + the gap between them (padding
+ * plus border), so the two curves stay parallel. Written as sums because the
+ * inner radius differs between macOS and the other desktops. Mobile sheets
+ * have their own shapes and are left alone.
+ */
+.theme-dark:not(.is-mobile) {
+  --code-radius: calc(var(--radius-s) + var(--size-4-2) + var(--code-border-width));
+  --callout-radius: calc(var(--clickable-icon-radius) + var(--size-2-2));
+  --notice-radius: calc(var(--button-radius) + var(--size-4-2));
+  --bases-kanban-column-radius: calc(var(--bases-kanban-card-radius) + var(--size-4-2) + 1px);
+}
+
+/* Dialogs. The settings window keeps Obsidian's own corners and close button. */
+.theme-dark:not(.is-mobile) .modal:not(.mod-settings) {
+  --modal-radius: calc(var(--button-radius) + var(--size-4-4) + var(--modal-border-width));
+}
+
+/* The close button lines up with the dialog's other buttons and shares their fill */
+.theme-dark:not(.is-mobile) .modal:not(.mod-settings) > .modal-header-button:not(.mod-start, .mod-cta) {
+  top: var(--size-4-4);
+  background-color: var(--interactive-normal);
+  border-radius: var(--button-radius);
+  inset-inline-end: var(--size-4-4);
+}
+
+.theme-dark:not(.is-mobile) .modal:not(.mod-settings) > .modal-header-button:not(.mod-start, .mod-cta):hover {
+  background-color: var(--interactive-hover);
+}
+
+.theme-dark:not(.is-mobile) .menu {
+  --menu-radius: calc(var(--radius-s) + var(--size-2-3) + var(--menu-border-width));
+}
+
+.theme-dark:not(.is-mobile) .date-input-popup {
+  --menu-radius: calc(var(--radius-m) + var(--size-2-3) + var(--menu-border-width));
+}
+
+.theme-dark:not(.is-mobile) .graph-controls {
+  --menu-radius: calc(var(--clickable-icon-radius) + var(--size-2-3) + var(--menu-border-width));
+}
+
+.theme-dark:not(.is-mobile) .suggestion-container,
+.theme-dark:not(.is-mobile) .cm-tooltip.cm-tooltip-autocomplete {
+  border-radius: calc(var(--radius-s) + var(--size-2-3) + var(--border-width));
+}
+
+.theme-dark:not(.is-mobile) .suggestion-container.mod-search-suggestion .suggestion {
+  border-radius: calc(var(--radius-s) + var(--size-2-3));
+}
+
+.theme-dark:not(.is-mobile) .prompt {
+  border-radius: calc(var(--radius-s) + var(--size-4-3) + var(--prompt-border-width));
+}
+
+/* The tab sets the outer curve here, so its close button gives way: 3px gap */
+.theme-dark:not(.is-mobile) .workspace-tab-header-inner-close-button {
+  border-radius: max(2px, calc(var(--tab-radius) - 3px));
+}
+
+/* Hover frame around embeds, which holds the edit button; diagrams also hold
+   the zoom buttons. Callouts already use their own radius. */
+.theme-dark:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-embed-block:not(.cm-table-widget, .cm-lang-base, .cm-callout):hover {
+  border-radius: calc(var(--clickable-icon-radius) + var(--size-2-2));
+}
+
+.theme-dark:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-embed-block.cm-lang-mermaid:not(.cm-callout):hover {
+  border-radius: calc(var(--radius-m) + var(--size-2-2));
+}
+
+.theme-dark:not(.is-mobile) .canvas-menu {
+  border-radius: calc(var(--clickable-icon-radius) + var(--size-2-1) + 1px);
+}
+
+.theme-dark:not(.is-mobile) .canvas-submenu {
+  border-radius: calc(var(--clickable-icon-radius) + var(--size-4-2) + 1px);
 }
 
 /* Callout icons, and Caution split from Warning (Obsidian treats them as one) */
