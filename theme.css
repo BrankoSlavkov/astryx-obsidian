@@ -70,6 +70,11 @@
   --highlight-background: #b877db55; /* syntax.keyword, at 33% so text and links stay readable */
   --strikethrough-decoration: line-through var(--color-accent);
 
+  /* Callouts: one colour per GitHub alert type */
+  --callout-tip: var(--color-green);
+  --callout-important: var(--color-purple);
+  --callout-warning: var(--color-yellow);
+
   /* File name above the note, set apart from the headings inside it */
   --inline-title-color: #e95378;
   --inline-title-size: 2.1em;
@@ -191,4 +196,19 @@
 .theme-dark .markdown-rendered s,
 .theme-dark .cm-s-obsidian .cm-strikethrough {
   text-decoration: var(--strikethrough-decoration);
+}
+
+/* Callout icons, and Caution split from Warning (Obsidian treats them as one) */
+.theme-dark .callout[data-callout="tip"],
+.theme-dark .callout[data-callout="hint"] {
+  --callout-icon: lucide-lightbulb;
+}
+
+.theme-dark .callout[data-callout="important"] {
+  --callout-icon: lucide-message-square-warning;
+}
+
+.theme-dark .callout[data-callout="caution"] {
+  --callout-color: var(--color-red);
+  --callout-icon: lucide-octagon-alert;
 }
