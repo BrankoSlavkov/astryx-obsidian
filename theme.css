@@ -70,6 +70,10 @@
   --highlight-background: #b877db55; /* syntax.keyword, at 33% so text and links stay readable */
   --strikethrough-decoration: line-through var(--color-accent);
 
+  /* File name above the note, set apart from the headings inside it */
+  --inline-title-color: #e95378;
+  --inline-title-size: 2.1em;
+
   /* syntax.title */
   --h1-color: #b877db;
   --h2-color: #b877db;

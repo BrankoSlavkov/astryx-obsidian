@@ -55,7 +55,7 @@ Requires Obsidian 1.16 or later.
 | Background | `#0b0c0f` |
 | Panels | `#0e0f13` |
 | Text | `#d5d8da` |
-| Accent, tags | `#e95378` |
+| File name, accent, tags | `#e95378` |
 | Headings, keywords | `#b877db` |
 | Internal links | `#4dabf7` |
 | External links, inline code | `#25b0bc` |
